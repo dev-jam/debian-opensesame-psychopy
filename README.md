@@ -6,8 +6,8 @@ dependencies for Debian 13 (trixie), as published in the
 `experimentation`). These are local builds by Bob Rosbag, not official
 Debian packages.
 
-This repository is generated from a private working tree with
-`scripts/export-public.sh`; changes are made there and exported here.
+Changes are made in this repository; the notes on decisions and tests are
+kept separately.
 
 ## Contents
 
