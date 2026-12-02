@@ -1,0 +1,8 @@
+python-pseudorandom (0.3.2-0+devjam1) trixie; urgency=medium
+
+  * Local build of upstream release 0.3.2 for Debian trixie, needed by
+    opensesame-core.
+  * Run the upstream tests from the top directory (they read
+    examples/data.csv); they need the local python3-datamatrix.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 00:30:21 +0100

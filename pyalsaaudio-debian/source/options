@@ -1,0 +1,1 @@
+extend-diff-ignore = "^pyalsaaudio\.egg-info/"

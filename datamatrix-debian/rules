@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = datamatrix
+# Upstream runs "pytest testcases/" from the top directory (run_unittests.sh):
+# the tests read testcases/data/ by relative path, and datamatrix reads its
+# [tool.datamatrix] settings from ./pyproject.toml. testcases/test_memmap.py
+# is left out: it creates memory-mapped columns until about 40% of the RAM
+# is used and writes them to disk; on hypno (62 GB, /tmp on tmpfs) sbuild
+# died in it with SIGBUS, and upstream says its result depends on the free
+# memory.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {dir} && PYTHONPATH={build_dir} {interpreter} -m pytest testcases \
+	--ignore=testcases/test_memmap.py
+
+%:
+	dh $@ --buildsystem=pybuild

@@ -1,0 +1,10 @@
+detect_indent python3-detect-indent
+opensesame_extension_sigmund python3-opensesame-extension-sigmund
+tree_sitter python3-tree-sitter
+ruff
+tree_sitter_html
+tree_sitter_javascript
+tree_sitter_json
+tree_sitter_python
+tree_sitter_toml
+tree_sitter_yaml

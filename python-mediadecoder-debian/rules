@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = mediadecoder
+# Upstream has no tests (the PyPI sdist and the git repository alike).
+export PYBUILD_DISABLE = test
+
+%:
+	dh $@ --buildsystem=pybuild

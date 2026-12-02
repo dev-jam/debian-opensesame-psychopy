@@ -1,0 +1,49 @@
+Description: Set up the OpenGL state for every video frame on the psycho backend
+ The PsychoPy handler sets its pixel projection (glOrtho over the
+ experiment's width and height) once, in prepare_for_playback(), and then
+ draws one textured quad per frame before win.flip(). PsychoPy 2027.1's
+ flip() ends with setDefaultView(), which puts back PsychoPy's own
+ projection and view, so from the second frame on the quad was drawn in
+ the wrong coordinates and only the background was seen (Bob on hypno,
+ 2026-11-27: a grey area instead of the test picture). The handler now
+ binds its texture, selects no shader program and sets the pixel
+ projection before every frame, and restores PsychoPy's matrices after
+ drawing it.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-11-27
+---
+--- a/opensesame_plugins/media_player_mpy/media_player_mpy/handlers/psychopy_handler.py
++++ b/opensesame_plugins/media_player_mpy/media_player_mpy/handlers/psychopy_handler.py
+@@ -65,8 +65,31 @@
+         if you don't erase the back buffer). These result in movie flicker. J
+         ust do everything at once here then. """
+ 
++        GL = self.GL
++        # PsychoPy's flip() puts back its own projection and view (PsychoPy
++        # 2027.1: setDefaultView()), so the pixel projection that
++        # prepare_for_playback() set up holds only for the first frame, and
++        # PsychoPy's own drawing can leave a shader program and another
++        # texture in place. Set up the state for every frame, and restore
++        # PsychoPy's matrices afterwards.
++        if hasattr(GL, 'glUseProgram'):
++            GL.glUseProgram(0)
++        GL.glActiveTexture(GL.GL_TEXTURE0)
++        GL.glEnable(GL.GL_TEXTURE_2D)
++        GL.glBindTexture(GL.GL_TEXTURE_2D, self.texid)
++        GL.glMatrixMode(GL.GL_PROJECTION)
++        GL.glPushMatrix()
++        GL.glLoadIdentity()
++        GL.glOrtho(0.0, self.main_player.experiment.var.width,
++                   self.main_player.experiment.var.height, 0.0, 0.0, 1.0)
++        GL.glMatrixMode(GL.GL_MODELVIEW)
++        GL.glPushMatrix()
+         super(PsychopyHandler, self).process_frame()
+         super(PsychopyHandler, self).draw_frame()
++        GL.glPopMatrix()
++        GL.glMatrixMode(GL.GL_PROJECTION)
++        GL.glPopMatrix()
++        GL.glMatrixMode(GL.GL_MODELVIEW)
+         self.win.flip()
+ 
+     def swap_buffers(self):

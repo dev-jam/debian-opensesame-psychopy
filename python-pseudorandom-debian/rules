@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = pseudorandom
+# The tests read examples/data.csv by relative path, so they run from the
+# top directory.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {dir} && PYTHONPATH={build_dir} {interpreter} -m pytest testcases
+
+%:
+	dh $@ --buildsystem=pybuild

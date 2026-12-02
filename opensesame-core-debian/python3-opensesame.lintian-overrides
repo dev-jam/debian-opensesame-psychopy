@@ -1,0 +1,10 @@
+# Upstream has no man page for the launcher; none is written yet.
+python3-opensesame: no-manual-page [usr/bin/opensesame]
+# OpenSesame loads its fonts by file name from openexp/resources (and the
+# CJK font from libqtopensesame/resources); the upstream copies are kept so
+# that experiments render text as they do with the upstream release.
+python3-opensesame: font-in-non-font-package *
+python3-opensesame: duplicate-font-file *
+# The embedding flags of the bundled Droid and Alef fonts are as upstream
+# ships them; OpenSesame draws text with them and does not embed them.
+python3-opensesame: truetype-font-prohibits-installable-embedding *

@@ -1,0 +1,8 @@
+# PsychoPy loads its fonts from its own assets directory by file name, so
+# the copies are kept instead of linking to fonts-dejavu-core and
+# fonts-noto-core.
+psychopy: duplicate-font-file *
+# The same: psychopy/tools/fontmanager.py searches psychopy/assets/fonts
+# (and the user's font folder), not the system font directories; the fonts
+# under psychopy/demos belong to the demos that use them by file name.
+psychopy: font-in-non-font-package *

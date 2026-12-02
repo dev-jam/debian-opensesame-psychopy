@@ -1,0 +1,6 @@
+version=4
+# Reports upstream releases only; the staging snapshot is made with
+# debian/get-orig-source (UPSTREAM_REF).
+opts="filenamemangle=s%(?:.*?)?release/(\d[\d.]*)\.tar\.gz%opensesame-core-$1.tar.gz%" \
+  https://github.com/open-cogsci/OpenSesame/tags \
+  (?:.*?/)?release/(\d[\d.]*)\.tar\.gz

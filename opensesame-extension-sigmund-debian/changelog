@@ -1,0 +1,8 @@
+opensesame-extension-sigmund (1.4.2-0+devjam1) trixie; urgency=medium
+
+  * Local build of the PyPI release 1.4.2 for Debian trixie, the version
+    that goes with opensesame-core 4.1.24 and pyqt-code-editor 1.2.0.
+  * Depend on python3-qtpy (imported, not declared upstream) and
+    recommend python3-qtawesome (optional icons).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 00:06:36 +0100

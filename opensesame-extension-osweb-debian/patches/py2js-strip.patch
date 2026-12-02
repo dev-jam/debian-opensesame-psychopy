@@ -1,0 +1,24 @@
+Description: Strip surrounding whitespace before converting a condition
+ py2js() parses the Python expression with ast.parse(mode="eval"), which
+ raises IndentationError when the expression starts with a newline and a
+ tab. That is what OSWebWriter passes for a condition stored as a
+ multi-line block in the experiment script (__condition__ ... __end__,
+ as in tests/data/oswebwriter.osexp): compile_cond() returns it as
+ "\n\tvars.cursor_roi == ''\n\t", and the export stops with
+ PythonToJavaScriptError. py2js() is the fallback that osweb uses when
+ metapensiero.pj is not installed, which is always the case on Debian.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-11-27
+---
+--- a/osweb/py2js.py
++++ b/osweb/py2js.py
+@@ -37,7 +37,7 @@
+     """Convert a Python expression (as a string) to a JavaScript expression
+     (as a string).
+     """
+-    tree = ast.parse(expr, mode="eval").body
++    tree = ast.parse(expr.strip(), mode="eval").body
+     return _convert(tree)
+ 
+ 

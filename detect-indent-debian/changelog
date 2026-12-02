@@ -1,0 +1,8 @@
+detect-indent (1.0.0-0+devjam1) trixie; urgency=medium
+
+  * Local build of upstream release 1.0.0 for Debian trixie, needed by
+    pyqt-code-editor.
+  * Run the upstream unittest suite from test/ (it reads its fixtures by
+    relative path).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 00:05:22 +0100

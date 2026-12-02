@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = opensesame-extension-osweb
+# The upstream tests (tests/) need opensesame-core and its whole dependency
+# tree, two of them a JATOS server, and test_oswebwriter expects the output
+# of metapensiero.pj (not in Debian); they run in the install test instead.
+export PYBUILD_DISABLE = test
+
+%:
+	dh $@ --buildsystem=pybuild

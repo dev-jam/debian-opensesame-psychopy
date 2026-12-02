@@ -1,0 +1,7 @@
+python-fileinspector (1.0.2-0+devjam1) trixie; urgency=medium
+
+  * Local build of upstream release 1.0.2 for Debian trixie, needed by
+    opensesame-core.
+  * Recommend python3-magic (optional: content-based mime types).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 00:22:44 +0100

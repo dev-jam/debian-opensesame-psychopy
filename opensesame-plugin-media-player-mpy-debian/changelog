@@ -1,0 +1,30 @@
+opensesame-plugin-media-player-mpy (0.2.3-0+devjam3) trixie; urgency=medium
+
+  * psychopy-frame-state.patch: set up the OpenGL state (texture, no
+    shader program, pixel projection) for every video frame; PsychoPy
+    2027.1's flip() restores its own projection, so with the psycho
+    backend only the background was seen.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 11:17:39 +0100
+
+opensesame-plugin-media-player-mpy (0.2.3-0+devjam2) trixie; urgency=medium
+
+  * pyglet2-gl.patch: draw video frames with psychopy.tools.pygletgl,
+    which has the fixed-function OpenGL API that pyglet 2 moved out of
+    pyglet.gl; with the psycho backend playback stopped with "module
+    'pyglet.gl' has no attribute 'glPushMatrix'".
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 11:01:57 +0100
+
+opensesame-plugin-media-player-mpy (0.2.3-0+devjam1) trixie; urgency=medium
+
+  * Local build of the PyPI release 0.2.3 for Debian trixie, for
+    opensesame-core 4.1.24.
+  * Map mediadecoder to the local python3-mediadecoder; depend on
+    opensesame-core and python3-numpy (imported, not declared upstream);
+    recommend python3-sounddevice, the default sound renderer.
+  * debian/copyright: upstream's two licence statements per file (MIT in
+    readme.md, GPL-3+ in media_player_mpy.py), and why the package as a
+    whole is GPL-3+ (it subclasses OpenSesame's GPL-3+ classes).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 09:20:29 +0100

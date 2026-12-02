@@ -1,0 +1,72 @@
+opensesame-core (4.1.25-0+devjam2) trixie; urgency=medium
+
+  * debian/get-orig-source: default UPSTREAM_REF release/4.1.25 (devjam1
+    had a stray line instead of the setting, so the script stopped).
+  * Description: a short second paragraph again, about the upstream
+    release and the fork option (devjam1 ended in a blank line).
+  * Upstream PR #841, the only change in the fork, is part of 4.1.25.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Wed, 02 Dec 2026 12:35:19 +0100
+
+opensesame-core (4.1.25-0+devjam1) UNRELEASED; urgency=medium
+
+  * Build from the upstream release 4.1.25 instead of dev-jam staging.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Tue, 01 Dec 2026 19:01:10 +0100
+
+opensesame-core (4.1.24+git20261125.dd2ed4b-0+devjam3) trixie; urgency=medium
+
+  * Recommend python3-expyriment for the Expyriment (xpyriment) backend.
+    It is the 0.10.0+opensesame2 snapshot that OpenSesame's own
+    installers use; Expyriment 1.0 does not work with this OpenSesame's
+    xpyriment backend.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 17:27:58 +0100
+
+opensesame-core (4.1.24+git20261125.dd2ed4b-0+devjam2) trixie; urgency=medium
+
+  * Rename the binary package to python3-opensesame (the source keeps
+    upstream's name): Bob's EyeLink plugin debs
+    (python3-opensesame-plugin-eyelink, -eyelink-coregraphics) depend on
+    python3-opensesame (>= 4.0.0~a0), which no repository had, so they
+    could not be installed next to opensesame-core.
+  * Provide opensesame-core and python3-opensesame-core (= version), so
+    that the osweb extension, the media player and the PsychoPy plugin
+    keep their Depends; Breaks and Replaces opensesame-core (<< this
+    version), so that apt replaces an installed opensesame-core.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 13:24:07 +0100
+
+opensesame-core (4.1.24+git20261125.dd2ed4b-0+devjam1) trixie; urgency=medium
+
+  * Local build of dev-jam/OpenSesame branch staging at dd2ed4b (upstream
+    release 4.1.24 plus nightingale up to 2bd8b66 and upstream PR #841)
+    for Debian trixie.
+  * debian/get-orig-source makes the orig tarball from UPSTREAM_REF
+    (staging, or an upstream tag release/X.Y.Z).
+  * Select PyQt6 in qtpy unless QT_API is set (qtpy prefers PyQt5), in
+    libqtopensesame/__init__.py so that every entry point is covered.
+  * Desktop entry: pass the file to open (%f), add Keywords.
+  * Leave out the opensesamerun entry point: upstream removed the
+    function it calls (6396efe5) and opensesamerun is no longer part of
+    OpenSesame.
+  * Clear the executable bit of two data files; override the lintian
+    tags for the bundled fonts, which OpenSesame loads by file name.
+  * Install the desktop entry, the MIME type and the icon (in
+    /usr/share/pixmaps: devjam-science-tools owns the hicolor copy).
+  * Map the dependencies that only exist as local packages; depend on
+    python3-setuptools rather than python3-pkg-resources, because
+    libopensesame imports distutils, which Python 3.13 only has through
+    setuptools; depend on qtpy, qtawesome, psutil and datamatrix, which
+    are imported but not declared, and on pyqt6-dev-tools, which has
+    PyQt6.uic (qtpy.uic, used by libqtopensesame); recommend psychopy
+    (the default backend), pygame (legacy backend) and python3-opengl.
+  * Recommend a Vulkan driver (mesa-vulkan-drivers | vulkan-icd):
+    without one, QtWebEngine aborts at start-up on a display ("GLOzone
+    not found for unknown"); libvulkan1 recommends it too, but apt only
+    follows that when it installs libvulkan1 itself.
+  * psychopy-sound-backend.patch: with PsychoPy 2027.1, use its own
+    sounddevice backend instead of requiring the psychopy-sounddevice
+    extension, which made every sound on the psycho backend fail.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 00:41:10 +0100

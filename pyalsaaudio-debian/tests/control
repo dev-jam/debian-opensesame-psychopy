@@ -1,0 +1,3 @@
+Tests: py3xtests
+Depends: @
+Restrictions: allow-stderr, flaky

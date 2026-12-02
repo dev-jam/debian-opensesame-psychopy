@@ -1,0 +1,7 @@
+qdatamatrix (0.1.35-0+devjam1) trixie; urgency=medium
+
+  * Local build of the PyPI release 0.1.35 for Debian trixie, needed by
+    opensesame-core.
+  * Depend on python3-qtpy (imported, not declared upstream).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 00:30:21 +0100

@@ -1,0 +1,4 @@
+qt-api-pyqt6.patch
+desktop-entry.patch
+no-opensesamerun.patch
+psychopy-sound-backend.patch

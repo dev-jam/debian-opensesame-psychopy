@@ -1,0 +1,8 @@
+python-qnotifications (2.0.6-0+devjam1) trixie; urgency=medium
+
+  * Local build of upstream release 2.0.6 for Debian trixie, needed by
+    opensesame-core.
+  * debian/copyright: LGPL-3+, as relicensed upstream in d49ed27a (the
+    source file headers still say GPL-3+).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 00:22:44 +0100

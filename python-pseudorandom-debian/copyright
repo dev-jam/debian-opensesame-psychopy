@@ -1,0 +1,30 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: python-pseudorandom
+Upstream-Contact: Sebastiaan Mathôt <s.mathot@cogsci.nl>
+Source: https://github.com/open-cogsci/pseudorandom
+Comment: The GitHub tarball of tag release/0.3.2, used unchanged as the
+ orig tarball; unlike the PyPI sdist it contains the tests and examples.
+ The pseudorandom/ tree is identical to the sdist's. The years are those
+ in readme.md; the source files carry no copyright lines.
+
+Files: *
+Copyright: 2015-2023 Sebastiaan Mathôt <s.mathot@cogsci.nl>
+License: GPL-3+
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: GPL-3+
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".

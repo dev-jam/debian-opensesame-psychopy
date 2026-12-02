@@ -1,0 +1,41 @@
+Description: Skip Codestral completion when mistralai is missing
+ With a Codestral API key set (CODESTRAL_API_KEY or the settings panel)
+ and mistralai not installed, the ModuleNotFoundError is not caught in
+ the worker loop (worker/process.py) and the worker process exits. Log a
+ warning once and return no completions instead.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-11-26
+---
+--- a/pyqt_code_editor/worker/providers/codestral.py
++++ b/pyqt_code_editor/worker/providers/codestral.py
+@@ -3,18 +3,27 @@
+ 
+ logger = logging.getLogger(__name__)
+ client = None
++_mistralai_missing = False
+ 
+ 
+ def codestral_complete(code: str, cursor_pos: int,
+                        multiline: bool = False,
+                        prefix: str | None = None) -> list[str]:
+-    global client
++    global client, _mistralai_missing
+ 
+     if not settings.codestral_api_key:
+         return []
+ 
+     if client is None:
+-        from mistralai.client import Mistral
++        if _mistralai_missing:
++            return []
++        try:
++            from mistralai.client import Mistral
++        except ImportError:
++            logger.warning('Codestral completion needs mistralai, which is '
++                           'not installed')
++            _mistralai_missing = True
++            return []
+         client = Mistral(api_key=settings.codestral_api_key)
+ 
+     if len(code) < settings.codestral_min_context:

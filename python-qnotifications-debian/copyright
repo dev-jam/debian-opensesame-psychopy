@@ -1,0 +1,53 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: python-qnotifications
+Upstream-Contact: Daniel Schreij <dschreij@gmail.com>
+Source: https://github.com/open-cogsci/QNotifications
+Comment: The GitHub tarball of tag v2.0.6 (f71b17f), used unchanged as the
+ orig tarball; unlike the PyPI sdist it contains the licence file. The
+ repository moved from dschreij/QNotifications.
+ .
+ The author relicensed QNotifications from GPL-3+ to LGPL-3+ in upstream
+ commit d49ed27a ("Changed license to LGPLv3", 2020-06-26, release 2.0.5):
+ it added the licence file (LGPL version 3) and changed the PyPI classifier
+ and upstream's own copyright file (LGPL version 3 "or (at your option)
+ any later version"); the readme says LGPL 3 since the same day. The
+ headers of the source files (QNotifications/*.py, setup.py) still carry
+ the earlier GPL-3+ notice; they were not updated in that commit. This
+ file follows the relicensing.
+
+Files: *
+Copyright: 2015-2016 Daniel Schreij <dschreij@gmail.com>
+License: LGPL-3+
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: GPL-3+
+
+License: LGPL-3+
+ This package is free software; you can redistribute it and/or
+ modify it under the terms of the GNU Lesser General Public
+ License as published by the Free Software Foundation; either
+ version 3 of the License, or (at your option) any later version.
+ .
+ This package is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ Lesser General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU Lesser General
+ Public License version 3 can be found in
+ "/usr/share/common-licenses/LGPL-3".
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".

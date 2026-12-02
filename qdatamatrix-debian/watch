@@ -1,0 +1,6 @@
+version=4
+# PyPI's simple index; pypi.debian.net did not answer from hypno
+# (2026-12-01).
+opts="searchmode=plain" \
+  https://pypi.org/simple/qdatamatrix/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/qdatamatrix-(\d[\d.]*)\.tar\.gz

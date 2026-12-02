@@ -1,0 +1,42 @@
+Source: pyqt-code-editor
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ flit,
+ pybuild-plugin-pyproject,
+ python3-all,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/sigmund-analyst
+Vcs-Browser: https://github.com/open-cogsci/sigmund-analyst
+Rules-Requires-Root: no
+
+Package: python3-pyqt-code-editor
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-pyqt6.qtsvg,
+Recommends:
+ ruff,
+ python3-tree-sitter-html,
+ python3-tree-sitter-javascript,
+ python3-tree-sitter-json,
+ python3-tree-sitter-python,
+ python3-tree-sitter-toml,
+ python3-tree-sitter-yaml,
+Description: code editor widgets for PyQt and the Sigmund Analyst IDE
+ PyQt Code Editor is a set of Qt widgets for editing code, with syntax
+ highlighting, code completion (Jedi), code checking (Ruff), bracket
+ matching (tree-sitter), a project explorer and a Jupyter console.
+ OpenSesame uses these widgets for its script editors.
+ .
+ The package also contains Sigmund Analyst (commands sigmund-analyst and
+ pyqt-code-editor), an IDE for data analysis in Python built from these
+ widgets, with the SigmundAI assistant.
+ .
+ This build leaves out the Mistral Codestral completion provider, because
+ mistralai is not in Debian. The tree-sitter grammars (bracket matching)
+ and ruff (code checking) are recommended, not required.

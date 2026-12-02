@@ -1,0 +1,127 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: OpenSesame
+Upstream-Contact: Sebastiaan Mathôt <s.mathot@cogsci.nl>
+Source: https://github.com/dev-jam/OpenSesame (branch staging; upstream
+ https://github.com/open-cogsci/OpenSesame)
+Comment: The orig tarball is made by debian/get-orig-source (git archive of
+ the ref in UPSTREAM_REF). The years for OpenSesame are those in readme.md.
+ The bundled fonts state their copyright and licence in their own name
+ tables, except hebrew.ttf (Alef), whose file only says "All rights
+ reserved"; its licence is the one in the Google Fonts repository
+ (google/fonts, ofl/alef/OFL.txt) and in upstream's own debian/copyright
+ of 2016 (commit 5c34281c^). That 2016 file is also the source for the
+ sounds, which are byte-identical to the files it describes. The icon
+ themes are taken as licensed like their origin, Faba and Moka by Sam
+ Hewitt (snwh/faba-icon-theme and snwh/moka-icon-theme, COPYING); the
+ tree has no licence file for them.
+
+Files: *
+Copyright: 2010-2026 Sebastiaan Mathôt <s.mathot@cogsci.nl> and contributors
+License: GPL-3+
+
+Files: openexp/resources/sans.ttf
+       openexp/resources/serif.ttf
+       openexp/resources/mono.ttf
+       openexp/resources/arabic.ttf
+Copyright: 2007, 2010 Google Corporation
+Comment: Droid Sans, Droid Serif, Droid Sans Mono, Droid Arabic Naskh.
+License: Apache-2.0
+
+Files: openexp/resources/Roboto-Regular.ttf
+       openexp/resources/RobotoCondensed-Regular.ttf
+       openexp/resources/RobotoMono-Regular.ttf
+       openexp/resources/RobotoSlab-Regular.ttf
+Copyright: 2011, 2013, 2015 Google Inc.
+License: Apache-2.0
+
+Files: libqtopensesame/resources/chinese-japanese-korean.ttf
+Copyright: 2007 Google Corporation
+           2008-2009 WenQuanYi Board of Trustees and Qianqian Fang
+Comment: WenQuanYi Micro Hei. The font states the Apache License 2.0;
+ upstream's 2016 debian/copyright listed it as GPL-2+.
+License: Apache-2.0
+
+Files: openexp/resources/hindi.ttf
+Copyright: 2003 Automatic Control Equipments, Pune, India
+           2006 Modular Infotech Pvt Ltd.
+           2009 Red Hat, Inc.
+Comment: Lohit Hindi 2.4.3.
+License: GPL-2 with font exception
+
+Files: openexp/resources/hebrew.ttf
+Copyright: 2012 HaGilda & Mushon Zer-Aviv
+Comment: Alef 1.001.
+License: OFL-1.1
+
+Files: libqtopensesame/resources/sounds/*
+Copyright: 1996-2011 The K Desktop Environment project
+           Marc-Andre Lureau, Bastien Nocera, Andreas Hyden, Seth Nickell,
+           Ronald Bultje, Thomas Vander Stichele, William Jon McCann
+License: GPL-2+
+
+Files: libqtopensesame/resources/theme/default/Faba/*
+       libqtopensesame/resources/theme/default/MokaSesame/*
+Copyright: Sam Hewitt and the Moka project contributors
+           2010-2026 Sebastiaan Mathôt (the MokaSesame additions)
+License: GPL-3 or CC-BY-SA-4.0
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: GPL-3+
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-3
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: GPL-2 with font exception
+ Licensed under the GNU General Public License, version 2 (see file
+ COPYING) along with the following exception:
+ .
+ As a special exception, if you create a document which uses this font,
+ and embed this font or unaltered portions of this font into the document,
+ this font does not by itself cause the resulting document to be covered
+ by the GNU General Public License. This exception does not however
+ invalidate any other reasons why the document might be covered by the
+ GNU General Public License. If you modify this font, you may extend this
+ exception to your version of the font, but you are not obligated to do
+ so. If you do not wish to do so, delete this exception statement from
+ your version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: Apache-2.0
+ On Debian systems, the complete text of the Apache License, Version 2.0
+ can be found in "/usr/share/common-licenses/Apache-2.0".
+
+License: OFL-1.1
+ On Debian systems, the complete text of the SIL Open Font License,
+ Version 1.1 can be found in "/usr/share/common-licenses/OFL-1.1".
+
+License: CC-BY-SA-4.0
+ On Debian systems, the complete text of the Creative Commons
+ Attribution-ShareAlike 4.0 International license can be found in
+ "/usr/share/common-licenses/CC-BY-SA-4.0".

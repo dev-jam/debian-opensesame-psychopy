@@ -1,0 +1,34 @@
+Source: python-mediadecoder
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ flit,
+ pybuild-plugin-pyproject,
+ python3-all,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/python-mediadecoder
+Vcs-Browser: https://github.com/open-cogsci/python-mediadecoder
+Rules-Requires-Root: no
+
+Package: python3-mediadecoder
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Recommends:
+ python3-sounddevice,
+Suggests:
+ python3-pyaudio,
+ python3-pygame,
+Description: video and audio decoding library based on MoviePy
+ mediadecoder decodes video files with MoviePy (and so FFmpeg) in a
+ separate thread and hands each frame to a callback, at the speed of the
+ video's frame rate, so that any library that can draw an image (pygame,
+ OpenGL, PsychoPy) can play videos. The audio track is cut into chunks of
+ one video frame each and played by a sound renderer: sounddevice (the
+ default of the OpenSesame media player), pyaudio or pygame.
+ .
+ The OpenSesame plugin media_player_mpy uses it.

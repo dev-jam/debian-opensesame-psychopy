@@ -1,0 +1,25 @@
+Source: python-fileinspector
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ python3-all,
+ python3-setuptools,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/fileinspector
+Vcs-Browser: https://github.com/open-cogsci/fileinspector
+Rules-Requires-Root: no
+
+Package: python3-fileinspector
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Recommends:
+ python3-magic,
+Description: determine the mime type and category of a file
+ fileinspector guesses the mime type of a file from its name or, with
+ python3-magic, from its contents, and sorts it into a category such as
+ image, video, audio or text. OpenSesame uses it for the file pool.

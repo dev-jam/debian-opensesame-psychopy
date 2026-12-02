@@ -1,0 +1,25 @@
+Source: qdatamatrix
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ flit,
+ pybuild-plugin-pyproject,
+ python3-all,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/qdatamatrix
+Vcs-Browser: https://github.com/open-cogsci/qdatamatrix
+Rules-Requires-Root: no
+
+Package: python3-qdatamatrix
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-qtpy,
+Description: Qt spreadsheet widget for DataMatrix objects
+ qdatamatrix provides a Qt widget (through qtpy) that shows a DataMatrix
+ as a spreadsheet and lets the user edit it. OpenSesame uses it for the
+ table of its loop items.

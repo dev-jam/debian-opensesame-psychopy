@@ -1,0 +1,21 @@
+psychopy (2027.1.0~git20261126.958ba8f-0+devjam2) trixie; urgency=medium
+
+  * Depend on python3-six. psychopy uses its bundled copy of configobj
+    unless configobj 5.1.0 or newer is installed (trixie has 5.0.9), and
+    that copy imports six, which pyproject.toml does not list: in a clean
+    trixie "import psychopy" stopped with "No module named 'six'".
+  * Override font-in-non-font-package (already in 0+devjam1): PsychoPy
+    finds its fonts in its own assets directory.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 09:58:55 +0100
+
+psychopy (2027.1.0~git20261126.958ba8f-0+devjam1) trixie; urgency=medium
+
+  * Local build of the upstream dev branch at 958ba8f (version 2027.1.0,
+    not released yet) for Debian trixie.
+  * Patch pyproject.toml: static version, no gui-script, no pillow>=13.0
+    and zope pins, optional backends moved to Recommends/Suggests.
+  * Depend on python3-sounddevice and recommend python3-esprima: both are
+    not in trixie and come from local repacks of the upstream wheels.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Thu, 26 Nov 2026 21:45:30 +0100

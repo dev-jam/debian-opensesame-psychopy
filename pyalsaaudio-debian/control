@@ -1,0 +1,33 @@
+Source: pyalsaaudio
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ dh-sequence-sphinxdoc <!nodoc>,
+ libasound2-dev,
+ python3-alabaster <!nodoc>,
+ python3-all-dev,
+ python3-setuptools,
+ python3-sphinx <!nodoc>,
+Standards-Version: 4.7.2
+Homepage: https://larsimmisch.github.io/pyalsaaudio/
+Rules-Requires-Root: no
+
+Package: python3-alsaaudio
+Architecture: linux-any
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ ${shlibs:Depends},
+ ${sphinxdoc:Depends},
+Built-Using: ${sphinxdoc:Built-Using}
+Description: ALSA bindings for Python 3
+ This package contains wrappers for accessing the ALSA API from Python.
+ Access to PCM devices and Mixer is supported. Access to MIDI sequencers
+ is not supported yet.
+ .
+ This package provides the alsaaudio module for Python 3, with its HTML
+ documentation and the example programs mixertest.py, playbacktest.py and
+ recordtest.py.

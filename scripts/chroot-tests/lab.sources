@@ -1,0 +1,37 @@
+# apt sources for run.sh --lab: those of the lab PCs, from the Debian Live
+# image debian-live-trixie_600-48_plasma-science (config/archives under
+# /srv/debian-live/debian-live/build/current/): trixie with updates,
+# security, proposed-updates and backports, debian-fastforward, and dev-jam
+# (main tools science). Pins in lab.pref. Left out: the image's third-party
+# repositories (browsers, VPNs, office, ...) and dev-jam's xlibre
+# components. Every stanza needs Signed-By: mmdebstrap adds it only to the
+# sources it makes itself, and hypno has no Debian keys in
+# /etc/apt/trusted.gpg.d. mmdebstrap's apt reads the files on the host;
+# debian-archive-keyring provides the Debian one inside the chroot, run.sh
+# copies in the other two.
+
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates trixie-proposed-updates trixie-backports
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.debian.org/debian-security
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: https://deb.fastforward.debian.net/debian-fastforward
+Suites: trixie-fastforward trixie-fastforward-security trixie-fastforward-updates trixie-fastforward-backports
+Components: main contrib non-free non-free-firmware
+Architectures: amd64
+Signed-By: /usr/share/debian-fastforward/pgp-keys/deb.fastforward.debian.net.pgp
+
+Types: deb
+URIs: https://dev-jam.github.io/debian
+Suites: trixie
+Components: main tools science
+Architectures: amd64
+Signed-By: /usr/share/keyrings/dev-jam.asc

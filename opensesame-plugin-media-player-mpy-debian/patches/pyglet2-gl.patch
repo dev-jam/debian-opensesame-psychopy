@@ -1,0 +1,54 @@
+Description: Use PsychoPy's OpenGL bindings, which have the legacy API on pyglet 2
+ The PsychoPy handler draws each video frame with fixed-function OpenGL
+ (glPushMatrix, glMatrixMode, glOrtho, display lists, glBegin/glEnd)
+ through pyglet.gl. pyglet 2 (trixie: 2.0.17; PsychoPy 2027.1 requires
+ pyglet >= 2) has that API only in pyglet.gl.gl_compat, so playing a
+ video with the psycho backend stopped with "module 'pyglet.gl' has no
+ attribute 'glPushMatrix'". PsychoPy 2027.1 provides
+ psychopy.tools.pygletgl, pyglet.gl plus gl_compat, for this purpose;
+ the handler uses it when it is there and pyglet.gl otherwise. The frame
+ upload passes a ctypes pointer for both. Also ndarray.tobytes() instead
+ of tostring(), its deprecated alias.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-11-27
+---
+--- a/opensesame_plugins/media_player_mpy/media_player_mpy/handlers/opengl_renderer.py
++++ b/opensesame_plugins/media_player_mpy/media_player_mpy/handlers/opengl_renderer.py
+@@ -47,7 +47,7 @@
+         GL.glBindTexture(GL.GL_TEXTURE_2D, self.texid)
+         GL.glTexImage2D(GL.GL_TEXTURE_2D, 0,
+                         GL.GL_RGB, self.main_player.vid_size[0], self.main_player.vid_size[1],
+-                        0, GL.GL_RGB, GL.GL_UNSIGNED_BYTE, img.tostring())
++                        0, GL.GL_RGB, GL.GL_UNSIGNED_BYTE, img.tobytes())
+         GL.glTexParameterf(
+             GL.GL_TEXTURE_2D,
+             GL.GL_TEXTURE_MAG_FILTER,
+@@ -109,7 +109,8 @@
+ 
+         # Only if a frame has been set, blit it to the texture
+         if hasattr(self, "frame") and not self.frame is None:
+-            if GL is pyglet.gl:
++            if GL is pyglet.gl or \
++                    GL.__name__ == 'psychopy.tools.pygletgl':
+                 img_data = self.frame.ctypes
+             else:
+                 img_data = self.frame
+--- a/opensesame_plugins/media_player_mpy/media_player_mpy/handlers/psychopy_handler.py
++++ b/opensesame_plugins/media_player_mpy/media_player_mpy/handlers/psychopy_handler.py
+@@ -39,7 +39,14 @@
+ 
+         # GL context to be used by the OpenGL_renderer class
+         # Create texture to render frames to later
+-        GL = self.GL = pyglet.gl
++        # pyglet 2 has the fixed-function API used here (glPushMatrix,
++        # glBegin, ...) only in pyglet.gl.gl_compat; PsychoPy 2027.1 provides
++        # psychopy.tools.pygletgl, which is pyglet.gl plus that API.
++        try:
++            from psychopy.tools import pygletgl as GL
++        except ImportError:
++            GL = pyglet.gl
++        self.GL = GL
+         self.texid = GL.GLuint()
+         GL.glGenTextures(1, ctypes.byref(self.texid))
+ 

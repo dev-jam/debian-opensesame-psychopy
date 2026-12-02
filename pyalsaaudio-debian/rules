@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export PYBUILD_NAME = alsaaudio
+export PYBUILD_TEST_ARGS = cd '{build_dir}'; {interpreter} {dir}/test.py -v
+
+%:
+	dh $@ --buildsystem=pybuild
+
+# test.py opens PCM and mixer devices; a build chroot has no sound card, so a
+# failing test does not stop the build (as in Debian's 0.10.0-0.1). The
+# autopkgtest in debian/tests runs it as "flaky".
+override_dh_auto_test:
+	-dh_auto_test
+
+# The HTML documentation is built from doc/*.rst into debian/doc-html; the
+# sdist also ships a prebuilt doc/html, which "make clean" in doc/ would
+# delete, so doc/Makefile is not used.
+execute_after_dh_auto_build:
+ifeq (,$(filter nodoc,$(DEB_BUILD_PROFILES)))
+	python3 -m sphinx -N -b html -d doc/doctrees doc debian/doc-html/html
+endif

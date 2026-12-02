@@ -1,0 +1,32 @@
+Description: Use PsychoPy's own sounddevice backend when it has one
+ openexp/_sampler/psycho.py imports the separate psychopy-sounddevice
+ extension whenever psychopy.plugins.listPlugins() does not list it (a
+ workaround for psychopy/psychopy-sounddevice#5), and raises
+ MissingDependency('Please install `psychopy-sounddevice`') without it.
+ sounddevice is OpenSesame's default sound library for the psycho
+ backend, so every sampler and synth stopped there with PsychoPy
+ 2027.1, although that version ships the backend itself again:
+ psychopy.sound.Sound picks psychopy.sound.backend_sounddevice through
+ Sound.backends. The workaround now runs only when that backend is
+ missing; older PsychoPy versions, whose Sound has no backends
+ attribute, take the old path.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-11-27
+---
+--- a/openexp/_sampler/psycho.py
++++ b/openexp/_sampler/psycho.py
+@@ -204,8 +204,12 @@
+         # loaded automatically. Here we monkeypatch this issue, which ideally
+         # should be resolved upstream.
+         # - <https://github.com/psychopy/psychopy-sounddevice/issues/5>
++        # PsychoPy 2027.1 ships the sounddevice backend itself again
++        # (psychopy.sound.backend_sounddevice, listed in Sound.backends), so
++        # the plugin is only needed when that backend is missing.
+         if audiolib == 'sounddevice' and \
+-                'psychopy-sounddevice' not in plugins.listPlugins():
++                'psychopy-sounddevice' not in plugins.listPlugins() and \
++                'sounddevice' not in getattr(sound.Sound, 'backends', {}):
+             oslogger.info('installing sounddevice plugin')
+             try:
+                 import psychopy_sounddevice

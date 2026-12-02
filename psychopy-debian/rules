@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = psychopy
+export PYBUILD_DESTDIR = debian/psychopy
+# The test suite needs a display, audio devices and network access.
+export PYBUILD_DISABLE = test
+
+%:
+	dh $@ --buildsystem=pybuild
+
+execute_after_dh_auto_install:
+	# The test suite (about 20 MB) is not useful in the installed package.
+	rm -rf debian/psychopy/usr/lib/python3*/dist-packages/psychopy/tests
+
+execute_after_dh_fixperms:
+	# Some demo scripts are executable without a #! line.
+	find debian/psychopy/usr/lib/python3/dist-packages -type f -perm /111 \
+		-name '*.py' ! -exec sh -c 'head -c2 "$$1" | grep -q "^#!"' sh {} \; \
+		-exec chmod a-x {} +

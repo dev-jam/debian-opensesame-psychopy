@@ -1,0 +1,23 @@
+Description: Write microseconds as plain text in the documentation
+ The only math in the documentation is :math:`\mu s` in two table rows of
+ doc/libalsaaudio.rst. It makes Sphinx load MathJax from cdn.jsdelivr.net
+ in the installed HTML (lintian: privacy-breach-generic); plain "µs" needs
+ no MathJax.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-11-28
+
+--- a/doc/libalsaaudio.rst
++++ b/doc/libalsaaudio.rst
+@@ -227,9 +227,9 @@
+    subformat_description        *description of subformat*            string
+    channels                     PCM():channels                        integer
+    rate                         PCM():rate                            integer (Hz)
+-   period_time                  *period duration*                     integer (:math:`\mu s`)
++   period_time                  *period duration*                     integer (µs)
+    period_size                  PCM():period_size                     integer (frames)
+-   buffer_time                  *buffer time*                         integer (:math:`\mu s`) (negative indicates error)
++   buffer_time                  *buffer time*                         integer (µs) (negative indicates error)
+    buffer_size                  *buffer size*                         integer (frames) (negative indicates error)
+    get_periods                  *approx. periods in buffer*           integer (negative indicates error)
+    rate_numden                  *numerator, denominator*              tuple (integer (Hz), integer (Hz))

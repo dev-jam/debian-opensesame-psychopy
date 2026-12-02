@@ -1,0 +1,3 @@
+no-mistralai.patch
+codestral-without-mistralai.patch
+qt-api-pyqt6.patch

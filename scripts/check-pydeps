@@ -1,0 +1,158 @@
+#!/usr/bin/python3
+# Copyright (C) 2026 Bob Rosbag <mail@bobrosbag.nl>
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Check a Python dependency closure against the apt archives of this system.
+
+The closure is a JSON file as written by Claude from `pip install --dry-run
+--report`: one entry per distribution with the PyPI version, whether the
+wheel is pure Python, compiled or only an sdist, and the requirement
+specifiers of every distribution in the closure that needs it.
+
+For every distribution the script finds the Debian binary package the way
+dh_python3 does (the dh-python fallback table, else a python3-<name>
+guess), asks apt which versions are available from which archive, and
+checks them against the specifiers. When the binary package is missing or
+too old it also looks for a newer source version (deb-src, e.g. unstable)
+that bpo-build could backport.
+"""
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+
+from packaging.specifiers import SpecifierSet
+from packaging.version import InvalidVersion, Version
+
+FALLBACK = "/usr/share/dh-python/dist/cpython3_fallback"
+
+
+def norm(name):
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def load_fallback():
+    table = {}
+    try:
+        with open(FALLBACK, encoding="utf-8") as f:
+            for line in f:
+                parts = line.split()
+                if len(parts) >= 2 and not line.startswith("#"):
+                    table[norm(parts[0])] = parts[1].rstrip(";")
+    except FileNotFoundError:
+        print(f"warning: {FALLBACK} not found (install dh-python); "
+              "guessing python3-<name> for everything", file=sys.stderr)
+    return table
+
+
+def upstream_version(debver):
+    """Turn a Debian version into a comparable upstream version."""
+    v = debver.split(":", 1)[-1]
+    if "-" in v:
+        v = v.rsplit("-", 1)[0]
+    if "+really" in v:
+        v = v.split("+really", 1)[1]
+    v = re.split(r"[+~](?:dfsg|ds|repack|bpo|git|deb|really)", v)[0]
+    v = v.replace("~", "")
+    try:
+        return Version(v)
+    except InvalidVersion:
+        m = re.match(r"\d+(\.\d+)*", v)
+        return Version(m.group(0)) if m else None
+
+
+def madison(pkg):
+    """Return [(debian_version, archive_description)] for a binary package."""
+    out = subprocess.run(["apt-cache", "madison", pkg], capture_output=True,
+                         text=True).stdout
+    rows = []
+    for line in out.splitlines():
+        cols = [c.strip() for c in line.split("|")]
+        if len(cols) >= 3 and cols[0] == pkg and "Sources" not in cols[2]:
+            rows.append((cols[1], cols[2]))
+    return rows
+
+
+def source_versions(pkg):
+    """Source versions apt knows for the source of a binary package."""
+    out = subprocess.run(["apt-cache", "showsrc", pkg], capture_output=True,
+                         text=True).stdout
+    return [line.split(":", 1)[1].strip() for line in out.splitlines()
+            if line.startswith("Version:")]
+
+
+def installed(pkg):
+    out = subprocess.run(["dpkg-query", "-W", "-f=${Status} ${Version}", pkg],
+                         capture_output=True, text=True).stdout
+    return out.split()[-1] if out.startswith("install ok installed") else ""
+
+
+def is_main_archive(desc):
+    # Debian's own trixie archives, not backports or third-party repos.
+    return ("debian.org" in desc or "debian.net" in desc) and "backports" not in desc
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("closure", help="closure JSON file")
+    ap.add_argument("--all", action="store_true",
+                    help="also list the distributions that are fine in trixie")
+    args = ap.parse_args()
+
+    closure = json.load(open(args.closure, encoding="utf-8"))
+    fallback = load_fallback()
+    results = []
+    for key, d in sorted(closure.items()):
+        spec = SpecifierSet(",".join(s for _, s in d["needs"] if s))
+        deb = fallback.get(key)
+        guessed = deb is None
+        if guessed:
+            deb = "python3-" + key
+        avail = madison(deb)
+        fits = [(dv, desc) for dv, desc in avail
+                if (uv := upstream_version(dv)) is not None
+                and spec.contains(uv, prereleases=True)]
+        if fits and any(is_main_archive(desc) for _, desc in fits):
+            status = "ok"
+        elif fits:
+            status = "other-repo"
+        elif avail:
+            status = "too-old"
+        else:
+            status = "missing"
+        src = ""
+        if status in ("too-old", "missing"):
+            newer = [v for v in source_versions(deb)
+                     if (uv := upstream_version(v)) is not None
+                     and spec.contains(uv, prereleases=True)]
+            src = max(newer, key=upstream_version) if newer else ""
+        results.append({
+            "dist": d["name"], "pypi": d["pypi"], "kind": d["kind"],
+            "spec": str(spec) or "-", "deb": deb + (" (guess)" if guessed else ""),
+            "have": ", ".join(sorted({dv for dv, _ in avail})) or "-",
+            "installed": installed(deb) or "-", "status": status,
+            "src": src or "-",
+            "needed_by": ", ".join(sorted({p for p, _ in d["needs"]})),
+        })
+
+    order = {"missing": 0, "too-old": 1, "other-repo": 2, "ok": 3}
+    results.sort(key=lambda r: (order[r["status"]], r["dist"].lower()))
+    shown = [r for r in results if args.all or r["status"] != "ok"]
+    fmt = "{status:10} {dist:34} {kind:8} {spec:22} {deb:38} {have:28} {src:24} {needed_by}"
+    print(fmt.format(status="STATUS", dist="DIST", kind="KIND", spec="NEEDS",
+                     deb="DEBIAN PACKAGE", have="APT VERSIONS",
+                     src="FITTING SOURCE", needed_by="NEEDED BY"))
+    for r in shown:
+        print(fmt.format(**r))
+    counts = {s: sum(r["status"] == s for r in results) for s in order}
+    print()
+    print(f"{len(results)} distributions: {counts['ok']} ok in trixie, "
+          f"{counts['other-repo']} only from backports or another repo, "
+          f"{counts['too-old']} too old, {counts['missing']} missing")
+    print("FITTING SOURCE: a newer source version apt knows (deb-src), "
+          "a candidate for bpo-build")
+
+
+if __name__ == "__main__":
+    main()

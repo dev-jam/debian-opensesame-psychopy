@@ -1,0 +1,3 @@
+mime/opensesame.desktop usr/share/applications
+mime/opensesame.svg usr/share/pixmaps
+mime/x-opensesame-experiment.xml usr/share/mime/packages

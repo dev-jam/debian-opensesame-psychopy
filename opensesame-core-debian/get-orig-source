@@ -1,0 +1,65 @@
+#!/bin/sh
+# Copyright (C) 2026 Bob Rosbag <mail@bobrosbag.nl>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# debian/get-orig-source - make the orig tarball of opensesame-core from git.
+#
+# The source is one setting, UPSTREAM_REF:
+#   staging          Bob's fork (dev-jam/OpenSesame): upstream plus PRs that
+#                    are not merged yet. Version <release>+git<date>.<sha>,
+#                    where <release> is the version in pyproject.toml without
+#                    its local part (4.1.24+devjam1 -> 4.1.24) and <date> the
+#                    commit date of the ref.
+#   release/X.Y.Z    an upstream release tag (open-cogsci/OpenSesame; the fork
+#                    has no release tags). Version X.Y.Z.
+# Any other branch, tag or commit of the fork works like staging.
+#
+# Usage: debian/get-orig-source [DESTDIR]   (default: ..)
+# Environment: UPSTREAM_REF, UPSTREAM_GIT_FORK, UPSTREAM_GIT_RELEASE (a URL or
+# the path of a local clone).
+# Prints the Debian version to use: <version>-0+devjam1.
+
+set -eu
+
+# Default: the upstream release that python3-opensesame is built from now.
+UPSTREAM_REF=${UPSTREAM_REF:-release/4.1.25}
+UPSTREAM_GIT_FORK=${UPSTREAM_GIT_FORK:-https://github.com/dev-jam/OpenSesame.git}
+UPSTREAM_GIT_RELEASE=${UPSTREAM_GIT_RELEASE:-https://github.com/open-cogsci/OpenSesame.git}
+SOURCE=opensesame-core
+
+case "${1:-}" in
+    -h|--help) sed -n '5,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -*) echo "error: unknown option $1" >&2; exit 1 ;;
+esac
+DEST=$(realpath "${1:-..}")
+
+case "$UPSTREAM_REF" in
+    release/*) URL=$UPSTREAM_GIT_RELEASE ;;
+    *) URL=$UPSTREAM_GIT_FORK ;;
+esac
+
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+git init -q "$WORK/repo"
+git -C "$WORK/repo" fetch -q --depth 1 "$URL" "$UPSTREAM_REF"
+COMMIT=$(git -C "$WORK/repo" rev-parse FETCH_HEAD^{commit})
+SHA=$(git -C "$WORK/repo" rev-parse --short=7 "$COMMIT")
+
+case "$UPSTREAM_REF" in
+    release/*)
+        VERSION=${UPSTREAM_REF#release/} ;;
+    *)
+        PYVER=$(git -C "$WORK/repo" show "$COMMIT:pyproject.toml" \
+            | sed -n 's/^version = "\(.*\)"$/\1/p' | head -n 1)
+        [ -n "$PYVER" ] || { echo "error: no version in pyproject.toml" >&2; exit 1; }
+        DATE=$(git -C "$WORK/repo" show -s --date=format:%Y%m%d --format=%cd "$COMMIT")
+        VERSION=${PYVER%%+*}+git$DATE.$SHA ;;
+esac
+
+TARBALL=$DEST/${SOURCE}_$VERSION.orig.tar.xz
+git -C "$WORK/repo" archive --format=tar --prefix="$SOURCE-$VERSION/" "$COMMIT" \
+    | xz -6 > "$TARBALL"
+echo "ref:     $UPSTREAM_REF ($URL)"
+echo "commit:  $COMMIT"
+echo "tarball: $TARBALL"
+echo "version: $VERSION-0+devjam1"

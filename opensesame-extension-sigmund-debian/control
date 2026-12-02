@@ -1,0 +1,35 @@
+Source: opensesame-extension-sigmund
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-poetry-core,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/opensesame-extension-sigmund
+Vcs-Browser: https://github.com/open-cogsci/opensesame-extension-sigmund
+Rules-Requires-Root: no
+
+Package: python3-opensesame-extension-sigmund
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-qtpy,
+Recommends:
+ python3-qtawesome,
+Description: SigmundAI assistant for OpenSesame and Sigmund Analyst
+ This package connects OpenSesame and Sigmund Analyst to SigmundAI
+ (https://sigmundai.eu), an AI assistant for experiments and data
+ analysis. It contains two parts:
+ .
+  * sigmund_qtwidget: the Qt chat widget and the local websocket server
+    (localhost:8080) that the SigmundAI web page talks to; Sigmund
+    Analyst needs it to start;
+  * opensesame_extensions/sigmund: the OpenSesame extension that adds
+    the SigmundAI panel to the OpenSesame GUI.
+ .
+ Using SigmundAI needs an account on sigmundai.eu.

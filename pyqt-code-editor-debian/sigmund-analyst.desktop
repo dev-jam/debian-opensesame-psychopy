@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Sigmund Analyst
+GenericName=Code Editor
+Comment=Edit and run Python code for data analysis, with a Jupyter console and the SigmundAI assistant
+Exec=sigmund-analyst
+Icon=sigmund-analyst
+Terminal=false
+Categories=Development;IDE;
+Keywords=python;editor;ide;jupyter;data analysis;sigmund;ai;

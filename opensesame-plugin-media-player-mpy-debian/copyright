@@ -1,0 +1,76 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: opensesame-plugin-media_player_mpy
+Upstream-Contact: Sebastiaan Mathôt <s.mathot@cogsci.nl>
+Source: https://pypi.org/project/opensesame-plugin-media_player_mpy/
+Comment: The PyPI sdist of release 0.2.3 of
+ https://github.com/open-cogsci/opensesame-plugin-media_player_mpy (tag
+ release/0.2.3), used unchanged as the orig tarball; upstream has no
+ tests. Upstream has no licence file: `license = "COPYING"` in
+ pyproject.toml names a file that does not exist, which is also where the
+ "Other/Proprietary License" classifier comes from. Two statements
+ disagree, and both have been there since the first commit (405591f2,
+ 2016-05-26) without a later change: readme.md says that "this module is
+ licensed under the MIT license" (with "Copyright (c) 2016-2020 Daniel
+ Schreij"), while the header of media_player_mpy.py, the item's main
+ module, is the GPL version 3 or later notice of OpenSesame and its
+ `__license__` is "GPLv3". The other source files carry no notice. Both
+ are listed below, per file. The holders and years come from the git
+ history and the item's info label ("Copyright (2015-2023) Daniel
+ Schreij").
+ .
+ The package as a whole is GPL-3+: the item runs inside OpenSesame
+ (opensesame-core, GPL-3+), and its classes MediaPlayerMpy and
+ QtMediaPlayerMpy subclass libopensesame's Item and libqtopensesame's
+ QtAutoPlugin. The GPL FAQ (#GPLPlugins, #GPLAndPlugins) treats such a
+ plug-in and the main program as one combined program, whose plug-in
+ must be under the GPL or a GPL-compatible licence; Expat is compatible,
+ so the files upstream calls MIT keep that licence within the GPL-3+
+ combination.
+
+Files: *
+Copyright: 2015-2023 Daniel Schreij <dschreij@gmail.com>
+           2016-2025 Sebastiaan Mathôt <s.mathot@cogsci.nl>
+License: Expat
+
+Files: opensesame_plugins/media_player_mpy/media_player_mpy/media_player_mpy.py
+Copyright: 2015-2023 Daniel Schreij <dschreij@gmail.com>
+           2016-2025 Sebastiaan Mathôt <s.mathot@cogsci.nl>
+License: GPL-3+
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: GPL-3+
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the
+ "Software"), to deal in the Software without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, sublicense, and/or sell copies of the Software, and to
+ permit persons to whom the Software is furnished to do so, subject to
+ the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".

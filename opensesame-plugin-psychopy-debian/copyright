@@ -1,0 +1,35 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: opensesame-plugin-psychopy
+Upstream-Contact: Sebastiaan Mathôt <s.mathot@cogsci.nl>
+Source: https://github.com/open-cogsci/opensesame-plugin-psychopy
+Comment: The GitHub tarball of tag release/0.8.0, used unchanged as the
+ orig tarball; unlike the PyPI sdist it contains the licence file,
+ COPYING (the GPL version 3), and the opensesame_plugins/ tree is
+ identical to the sdist's. readme.md says the software is distributed
+ under the GPL 3; the source files carry the GPL version 3 or later
+ notice. The "Other/Proprietary License" classifier in the PyPI metadata
+ comes from poetry reading `license = "COPYING"`. Years and holder from
+ readme.md ("Copyright (2016-2023) Sebastiaan Mathôt") and the git
+ history.
+
+Files: *
+Copyright: 2016-2023 Sebastiaan Mathôt <s.mathot@cogsci.nl>
+License: GPL-3+
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: GPL-3+
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".

@@ -1,0 +1,48 @@
+Source: datamatrix
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ flit,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-fastnumbers <!nocheck>,
+ python3-json-tricks <!nocheck>,
+ python3-numpy <!nocheck>,
+ python3-openpyxl <!nocheck>,
+ python3-pandas <!nocheck>,
+ python3-prettytable <!nocheck>,
+ python3-psutil <!nocheck>,
+ python3-pytest <!nocheck>,
+ python3-scipy <!nocheck>,
+ python3-tomlkit <!nocheck>,
+Standards-Version: 4.7.2
+Homepage: https://pydatamatrix.eu
+Vcs-Browser: https://github.com/open-cogsci/datamatrix
+Rules-Requires-Root: no
+
+Package: python3-datamatrix
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Recommends:
+ python3-fastnumbers,
+Suggests:
+ python3-matplotlib,
+ python3-nibabel,
+ python3-pandas,
+Description: tabular data structure for data analysis and experiments
+ DataMatrix is a column-based data structure for working with tabular
+ data, with numeric, text, series (time-series) and multidimensional
+ columns. It reads and writes CSV, Excel, JSON and pickle files and
+ converts from and to pandas.
+ .
+ OpenSesame uses it for loop tables and for the data in its file pool;
+ python3-pseudorandom and python3-qdatamatrix build on it.
+ .
+ With python3-fastnumbers (recommended) type checks and sorting are
+ faster; operations.auto_type() and convert.from_pandas() need it, and
+ without it importing datamatrix prints a warning.

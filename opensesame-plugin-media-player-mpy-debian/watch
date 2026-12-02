@@ -1,0 +1,6 @@
+version=4
+# PyPI's simple index; pypi.debian.net did not answer from hypno
+# (2026-12-01).
+opts="searchmode=plain" \
+  https://pypi.org/simple/opensesame-plugin-media-player-mpy/ \
+  https://files\.pythonhosted\.org/packages/[^"#]*/opensesame[-_]plugin[-_]media[-_]player[-_]mpy-(\d[\d.]*)\.tar\.gz

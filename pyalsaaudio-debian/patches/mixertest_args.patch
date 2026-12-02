@@ -1,0 +1,16 @@
+Description: update usage info for mixertest.py example
+Author: Paul Brossier <piem@debian.org>
+Forwarded: no
+Last-Update: 2026-11-28
+
+--- a/mixertest.py
++++ b/mixertest.py
+@@ -133,7 +133,7 @@
+         mixer.setvolume(volume, channel)
+ 
+ def usage():
+-    print('usage: mixertest.py [-c <card>] [ <control>[,<value>]]',
++    print('usage: mixertest.py [-c <card>] [-d <device>] [<control>[ <value>]]',
+           file=sys.stderr)
+     sys.exit(2)
+ 

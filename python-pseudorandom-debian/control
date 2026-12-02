@@ -1,0 +1,27 @@
+Source: python-pseudorandom
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ flit,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-datamatrix <!nocheck>,
+ python3-pytest <!nocheck>,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/pseudorandom
+Vcs-Browser: https://github.com/open-cogsci/pseudorandom
+Rules-Requires-Root: no
+
+Package: python3-pseudorandom
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Description: pseudorandomization of trial lists with constraints
+ pseudorandom shuffles the rows of a DataMatrix (a trial list) so that
+ constraints hold, such as a maximum number of repetitions of a value or
+ a minimum distance between rows with the same value. OpenSesame uses it
+ for the constraints of its loop items.

@@ -1,0 +1,12 @@
+opensesame-extension-osweb (2.2.9.4-0+devjam1) trixie; urgency=medium
+
+  * Local build of upstream release 2.2.9.4 for Debian trixie, for
+    opensesame-core 4.1.24.
+  * Map esprima to python3-esprima (a backport from sid) and
+    opensesame-core to the local opensesame-core package.
+  * Do not run the upstream tests in the build: they need opensesame-core
+    with its whole dependency tree, two of them a JATOS server.
+  * py2js-strip.patch: strip the condition before parsing it, so that
+    conditions stored as a multi-line block convert to JavaScript.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 09:20:29 +0100

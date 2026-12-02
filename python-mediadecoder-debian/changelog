@@ -1,0 +1,9 @@
+python-mediadecoder (0.2.3-0+devjam1) trixie; urgency=medium
+
+  * Local build of the PyPI release 0.2.3 for Debian trixie, needed by
+    the OpenSesame plugin media_player_mpy. Works with trixie's MoviePy
+    2.1.2 (mediadecoder 0.2 supports MoviePy 2).
+  * Recommend python3-sounddevice (the media player's default sound
+    renderer); suggest pyaudio and pygame, the other two renderers.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 09:20:29 +0100

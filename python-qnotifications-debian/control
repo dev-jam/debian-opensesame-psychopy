@@ -1,0 +1,28 @@
+Source: python-qnotifications
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ python3-all,
+ python3-setuptools,
+# setup.py imports QNotifications for its version, and that imports qtpy,
+# which needs a Qt binding.
+ python3-qtpy,
+ python3-pyqt6,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/QNotifications
+Vcs-Browser: https://github.com/open-cogsci/QNotifications
+Rules-Requires-Root: no
+
+Package: python3-qnotifications
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Description: in-app notifications for PyQt
+ QNotifications shows short notification messages that fade in and out
+ inside a Qt application window, with an optional timeout and a close
+ button. It works through qtpy with PyQt5, PyQt6 or PySide. OpenSesame
+ uses it for its notification area.

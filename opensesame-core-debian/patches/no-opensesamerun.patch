@@ -1,0 +1,23 @@
+Description: Do not install the opensesamerun command
+ Upstream removed the opensesamerun() function from
+ libqtopensesame/__main__.py in 6396efe5 ("Modernize main entry point",
+ 2025-08-05) but kept the entry point, so /usr/bin/opensesamerun stopped
+ with an ImportError; the PyPI wheel 4.1.24 has the same problem.
+ opensesamerun is no longer part of OpenSesame, so the entry point is left
+ out. The external runner (libqtopensesame/runners/external_runner.py)
+ looks for opensesamerun in the working directory or uses the
+ opensesamerun_exec setting, not PATH, so it is not affected.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-11-27
+---
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -46,7 +46,6 @@
+ 
+ [tool.poetry.scripts]
+ opensesame = 'libqtopensesame.__main__:opensesame'
+-opensesamerun = 'libqtopensesame.__main__:opensesamerun'
+ 
+ [tool.codespell]
+ skip = '.git,*.pdf,*.svg,translations*.json,locale,ts'

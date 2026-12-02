@@ -1,0 +1,31 @@
+Source: opensesame-extension-osweb
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-poetry-core,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/opensesame-extension-osweb
+Vcs-Browser: https://github.com/open-cogsci/opensesame-extension-osweb
+Rules-Requires-Root: no
+
+Package: python3-opensesame-extension-osweb
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Description: OpenSesame extension to run experiments in a browser with OSWeb
+ OSWeb is a JavaScript implementation of OpenSesame. This package adds it
+ to OpenSesame:
+ .
+  * the OSWeb extension: a control panel to test an experiment in the
+    browser, to export it as a stand-alone HTML file or as a study for
+    JATOS (an online study server), to upload it to and download it from
+    a JATOS server, and to convert the results back to a spreadsheet;
+  * the inline_html and inline_javascript items for OSWeb experiments;
+  * the osweb Python module, with the OSWeb 2.2.9 JavaScript runtime
+    (prebuilt webpack bundles with their source maps).

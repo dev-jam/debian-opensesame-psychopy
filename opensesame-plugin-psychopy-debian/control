@@ -1,0 +1,27 @@
+Source: opensesame-plugin-psychopy
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-poetry-core,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/opensesame-plugin-psychopy
+Vcs-Browser: https://github.com/open-cogsci/opensesame-plugin-psychopy
+Rules-Requires-Root: no
+
+Package: python3-opensesame-plugin-psychopy
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ psychopy,
+Description: PsychoPy stimuli as OpenSesame items
+ This package adds two items to OpenSesame, psychopy_gratingstim and
+ psychopy_textstim, which show PsychoPy's GratingStim and TextStim. Their
+ properties can be changed while they are shown, for example in a
+ coroutines item, which allows a drifting Gabor patch. They need
+ OpenSesame's PsychoPy backend (psycho).

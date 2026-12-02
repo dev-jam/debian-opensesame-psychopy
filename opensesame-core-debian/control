@@ -1,0 +1,53 @@
+Source: opensesame-core
+Section: science
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-poetry-core,
+Standards-Version: 4.7.2
+Homepage: https://osdoc.cogsci.nl
+Vcs-Browser: https://github.com/open-cogsci/OpenSesame
+Rules-Requires-Root: no
+
+Package: python3-opensesame
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-datamatrix,
+ python3-psutil,
+ python3-pyqt6,
+ python3-qtawesome,
+ python3-qtpy,
+ pyqt6-dev-tools,
+Recommends:
+ mesa-vulkan-drivers | vulkan-icd,
+ psychopy,
+ python3-expyriment,
+ python3-opengl,
+ python3-pygame,
+Suggests:
+ python3-serial,
+ python3-shapely,
+Breaks:
+ opensesame-core (<< 4.1.24+git20261125.dd2ed4b-0+devjam2),
+Replaces:
+ opensesame-core (<< 4.1.24+git20261125.dd2ed4b-0+devjam2),
+Provides:
+ opensesame-core (= ${binary:Version}),
+ python3-opensesame-core (= ${binary:Version}),
+Description: graphical experiment builder for the social sciences
+ OpenSesame is a program for creating experiments for psychology,
+ neuroscience and experimental economics, with a graphical interface and
+ Python inline scripts. Experiments run with the PsychoPy backend (the
+ default; package psychopy), the legacy backend (pygame) or in a browser
+ (OSWeb).
+ .
+ This package contains the OpenSesame application (command opensesame)
+ with its core items, plugins and extensions. It is a local build for
+ Debian trixie of the upstream release; debian/get-orig-source can build
+ Bob Rosbag's fork (dev-jam/OpenSesame, branch staging) instead.

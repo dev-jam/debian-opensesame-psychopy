@@ -1,0 +1,14 @@
+pyqt-code-editor (1.2.0-0+devjam1) trixie; urgency=medium
+
+  * Local build of the PyPI release 1.2.0 for Debian trixie, the version
+    that goes with opensesame-core 4.1.24.
+  * Drop mistralai and httpx from the requirements and make the Codestral
+    provider skip itself when mistralai is missing.
+  * Select PyQt6 in qtpy unless QT_API is set (qtpy prefers PyQt5).
+  * Map detect-indent, tree-sitter and opensesame-extension-sigmund to
+    local packages; recommend ruff and the tree-sitter grammars.
+  * Add a desktop entry for Sigmund Analyst.
+  * Depend on python3-pyqt6.qtsvg: the Jupyter console (qtconsole) imports
+    qtpy.QtSvg, and python3-qtconsole does not depend on it.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Thu, 26 Nov 2026 23:55:17 +0100

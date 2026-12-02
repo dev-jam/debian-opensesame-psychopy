@@ -1,0 +1,8 @@
+opensesame-plugin-psychopy (0.8.0-0+devjam1) trixie; urgency=medium
+
+  * Local build of upstream release 0.8.0 for Debian trixie, for
+    opensesame-core 4.1.24.
+  * Map opensesame-core to the local opensesame-core package; depend on
+    psychopy (imported, not declared upstream).
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 27 Nov 2026 09:50:00 +0100

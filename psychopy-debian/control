@@ -1,0 +1,41 @@
+Source: psychopy
+Section: science
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-pdm-backend,
+Standards-Version: 4.7.2
+Homepage: https://www.psychopy.org/
+Vcs-Browser: https://github.com/psychopy/psychopy
+Rules-Requires-Root: no
+
+Package: psychopy
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-six,
+ python3-sounddevice,
+Recommends:
+ python3-esprima,
+ python3-ffpyplayer,
+ python3-opencv,
+Suggests:
+ python3-glfw,
+ python3-pyarrow,
+ python3-pyqt6.qtwebengine,
+Provides:
+ python3-psychopy,
+Description: environment for creating psychology stimuli in Python
+ PsychoPy provides an API for presenting stimuli (visual, auditory and
+ others) with precise timing and for collecting responses, for
+ experiments in psychology, neuroscience and linguistics.
+ .
+ This is a local build of the upstream development branch (2027.1.0
+ before its release) for Debian trixie. It contains the library, the
+ experiment runner and iohub, but not the Builder/Coder GUI, which moved
+ to the separate psychopy_app package and to PsychoPy Studio.

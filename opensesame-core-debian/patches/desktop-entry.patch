@@ -1,0 +1,25 @@
+Description: Desktop entry: open the file passed, add Keywords
+ The entry declares MimeType=application/x-opensesame-experiment but
+ started opensesame without the file; the get_started extension opens
+ sys.argv[1] when it is a file, so pass it with %f. Add Keywords and end
+ the list values with a semicolon.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-11-27
+---
+--- a/mime/opensesame.desktop
++++ b/mime/opensesame.desktop
+@@ -3,9 +3,10 @@
+ GenericName=Experiment Builder
+ Comment=Graphical experiment builder for the social sciences
+ TryExec=opensesame
+-Exec=opensesame
++Exec=opensesame %f
+ Icon=opensesame
+ Type=Application
+-Categories=Development;IDE;Science
++Categories=Development;IDE;Science;
++Keywords=experiment;psychology;neuroscience;stimulus;builder;
+ StartupNotify=true
+-MimeType=application/x-opensesame-experiment
++MimeType=application/x-opensesame-experiment;

@@ -1,0 +1,9 @@
+build/
+*.deb
+*.whl
+*.tar.*
+*.dsc
+*.build
+*.buildinfo
+*.changes
+__pycache__/

@@ -1,0 +1,21 @@
+Description: Drop mistralai and httpx from the requirements
+ mistralai is only imported when a Codestral API key is set
+ (pyqt_code_editor/worker/providers/codestral.py, see
+ codestral-without-mistralai.patch). It is not in Debian, and it pulls in
+ protobuf >= 6, pydantic and the OpenTelemetry exporters. httpx is not
+ imported by pyqt_code_editor at all; it is only listed for mistralai.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+---
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -15,8 +15,6 @@
+     "chardet",
+     "detect-indent",
+     "jedi",
+-    "httpx<0.29.0",
+-    "mistralai",
+     "opensesame-extension-sigmund",
+     "pathspec",
+     "psutil",

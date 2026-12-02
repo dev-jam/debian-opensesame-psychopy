@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = detect-indent
+# The tests read fixtures by relative path and expect to run in test/.
+export PYBUILD_TEST_CUSTOM = 1
+export PYBUILD_TEST_ARGS = cd {dir}/test && {interpreter} -m unittest -v test
+
+%:
+	dh $@ --buildsystem=pybuild

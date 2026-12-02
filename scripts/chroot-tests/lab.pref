@@ -1,0 +1,36 @@
+# apt pins for run.sh --lab: those of the lab PCs, from the Debian Live
+# image debian-live-trixie_600-48_plasma-science (config/archives/*.pref:
+# backports, proposed-updates, debian-fastforward,
+# debian-fastforward-correction, corrections.pref.chroot). See lab.sources.
+
+Package: *
+Pin: release n=trixie-backports
+Pin-Priority: 500
+
+Package: *
+Pin: release n=trixie-proposed-updates
+Pin-Priority: 500
+
+Package: *
+Pin: release o=debian-fastforward, n=trixie-fastforward
+Pin-Priority: 990
+
+Package: *
+Pin: release o=debian-fastforward, n=trixie-fastforward-security
+Pin-Priority: 990
+
+Package: *
+Pin: release o=debian-fastforward, n=trixie-fastforward-updates
+Pin-Priority: 990
+
+Package: *
+Pin: release o=debian-fastforward, n=trixie-fastforward-backports
+Pin-Priority: 990
+
+Package: python3-platformdirs
+Pin: release n=trixie-fastforward-backports
+Pin-Priority: -1
+
+Package: modemmanager printer-driver-pnm2ppa pulseaudio jackd1
+Pin: version *
+Pin-Priority: -1

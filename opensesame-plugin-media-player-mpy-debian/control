@@ -1,0 +1,31 @@
+Source: opensesame-plugin-media-player-mpy
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-poetry-core,
+Standards-Version: 4.7.2
+Homepage: https://github.com/open-cogsci/opensesame-plugin-media_player_mpy
+Vcs-Browser: https://github.com/open-cogsci/opensesame-plugin-media_player_mpy
+Rules-Requires-Root: no
+
+Package: python3-opensesame-plugin-media-player-mpy
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ opensesame-core,
+ python3-numpy,
+Recommends:
+ python3-sounddevice,
+Description: video player plugin for OpenSesame, based on MoviePy
+ This OpenSesame plugin, media_player_mpy, plays a video file during an
+ experiment, with or without its sound, with the legacy (pygame),
+ PsychoPy and Expyriment backends. A duration, a key press, a mouse click
+ or custom Python code can end the video. Decoding is done by
+ mediadecoder (MoviePy and FFmpeg); the sound goes through sounddevice
+ (the default), pyaudio or pygame.

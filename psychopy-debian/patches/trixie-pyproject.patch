@@ -1,0 +1,85 @@
+Description: Adapt pyproject.toml to Debian trixie
+ * Static version: pdm-backend's "call" version source imports
+   psychopy/__init__.py, which imports pyglet and the preferences at build
+   time. The version is the one in psychopy/VERSION.
+ * Drop the psychopy gui-script: psychopy.app is only a stub in 2027.1
+   (the GUI moved to psychopy_app and PsychoPy Studio), so the command
+   would only raise ModuleNotFoundError.
+ * pillow>=13.0 came with the Python 3.10 drop (upstream 142f075) and is
+   not needed by the code; trixie has 11.1.
+ * zope.event==5.0 and zope.interface==7.2 are pinned for py2app/gevent on
+   macOS; the pins would become exact Depends.
+ * glfw (optional window backend), ffpyplayer (old movie backend),
+   opencv-python (Debian dist name differs) and pyarrow (not imported
+   anywhere) are dropped from the requirements; debian/control lists the
+   ones that are available as Recommends or Suggests.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: not-needed
+Last-Update: 2026-11-26
+---
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,7 +1,7 @@
+ 
+ [project]
+ name = "psychopy"
+-dynamic = ["version"]
++version = "2027.1.0"
+ requires-python = ">=3.11, <3.15"
+ description = "PsychoPy provides easy, precise, flexible experiments in behavioural sciences"
+ readme ={file = "README.md", content-type = "text/markdown"}
+@@ -33,8 +33,7 @@
+     # pyGLFW for the GLFW window backend, published as `glfw` (the `pyglfw`
+     # package is another project). 2.5.7 added `PYGLFW_LIBRARY_VARIANT`, which
+     # `psychopy/__init__.py` uses to select the X11 build on Linux
+-    "glfw>=2.5.7",
+-    "pillow>=13.0",
++    "pillow",
+     "pyqt6",
+     "pandas>=1.5.3",
+     "questplus>=2023.1",
+@@ -47,8 +46,6 @@
+     "imageio-ffmpeg",
+     # for iohub
+     "pywinhook; platform_system == \"Windows\"",
+-    "zope.event==5.0",  # py2app+gevent complains about zope.event 5.1
+-    "zope.interface==7.2",  # needed for gevent on macos
+     "gevent",
+     "gevent==25.5.1; platform_system==\"Darwin\"",
+     "MeshPy",
+@@ -76,8 +73,6 @@
+     "pynput; platform_system != \"Linux\"",
+     # movie backends
+     "av",  # PyAV, also used to extract movie audio tracks
+-    "ffpyplayer; python_version < \"3.14\"",
+-    "opencv-python",
+     # platform specific
+     "python-vlc >= 3.0.21203",
+     "pypiwin32; platform_system == \"Windows\"",
+@@ -90,7 +85,6 @@
+     "distro; platform_system == \"Linux\"",
+     "tables",  # 3.9.2 crashes on Rosetta
+     "packaging>=24.0",
+-    "pyarrow",
+ ]
+ 
+ [project.optional-dependencies]  # This is optional dependencies
+@@ -142,8 +136,6 @@
+ Homepage = "https://www.psychopy.org/"
+ Download = "https://github.com/psychopy/psychopy/releases/"
+ 
+-[project.gui-scripts]
+-psychopy = "psychopy.app.psychopyApp:main"
+ 
+ [build-system]
+ requires = [
+@@ -165,9 +157,6 @@
+ excludes = ["building/"]
+ #source-includes = ["tests/"]
+ 
+-[tool.pdm.version]
+-source = "call"
+-getter = "psychopy.__init__:getVersion"
+ 
+ [tool.distutils.bdist_wheel]
+ universal = 1

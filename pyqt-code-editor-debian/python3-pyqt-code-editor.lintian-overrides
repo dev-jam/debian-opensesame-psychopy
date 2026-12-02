@@ -1,0 +1,4 @@
+# Upstream has no man pages for the two launchers (both start Sigmund
+# Analyst); none are written yet.
+python3-pyqt-code-editor: no-manual-page [usr/bin/pyqt-code-editor]
+python3-pyqt-code-editor: no-manual-page [usr/bin/sigmund-analyst]

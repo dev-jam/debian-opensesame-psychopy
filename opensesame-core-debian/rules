@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = opensesame
+export PYBUILD_DESTDIR = debian/python3-opensesame
+# The upstream suite (tests/basic, headless, gui) needs PyQt6-WebEngine,
+# pygame and all OpenSesame dependencies, most of them local packages; it is
+# run against the installed package in a clean trixie chroot instead
+# (scripts/chroot-tests/opensesame-core.sh).
+export PYBUILD_DISABLE = test
+
+%:
+	dh $@ --buildsystem=pybuild
+
+get-orig-source:
+	debian/get-orig-source
+
+execute_after_dh_fixperms:
+	# Two data files are executable in upstream git.
+	chmod a-x \
+		debian/python3-opensesame/usr/lib/python3/dist-packages/libqtopensesame/resources/theme/default/MokaSesame/index.theme \
+		debian/python3-opensesame/usr/lib/python3/dist-packages/openexp/resources/hebrew.ttf

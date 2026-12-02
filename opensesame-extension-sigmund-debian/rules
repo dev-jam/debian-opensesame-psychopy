@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/pkg-info.mk
+
+export PYBUILD_NAME = opensesame-extension-sigmund
+# The PyPI sdist ships no tests.
+export PYBUILD_DISABLE = test
+
+%:
+	dh $@ --buildsystem=pybuild
+
+execute_after_dh_installdocs:
+	# poetry writes the sdist with mtime 0 (1970-01-01); dh_installdocs
+	# keeps that date for readme.md.
+	touch -d @$(SOURCE_DATE_EPOCH) \
+		debian/python3-opensesame-extension-sigmund/usr/share/doc/python3-opensesame-extension-sigmund/readme.md
