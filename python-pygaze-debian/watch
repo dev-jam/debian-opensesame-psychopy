@@ -1,0 +1,7 @@
+version=4
+# The release tags of smathot/PyGaze (release/X.Y.Z), the source that
+# OpenSesame's own installers use (opensesame-windows-build-scripts,
+# pip_reqs/py313.txt); PyPI's python-pygaze stops at 0.7.6.
+opts="filenamemangle=s%(?:.*?)?release/(\d[\d.]*)\.tar\.gz%python-pygaze-$1.tar.gz%" \
+  https://github.com/smathot/PyGaze/tags \
+  (?:.*?/)?release/(\d[\d.]*)\.tar\.gz

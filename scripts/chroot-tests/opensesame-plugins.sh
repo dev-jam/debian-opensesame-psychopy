@@ -2,8 +2,8 @@
 # Runs inside a fresh trixie chroot (see run.sh; use run.sh --lab, since
 # python3-sounddevice is only in dev-jam). Tests python3-mediadecoder,
 # python3-opensesame-plugin-media-player-mpy,
-# python3-opensesame-extension-osweb, python3-opensesame-plugin-psychopy and
-# python3-expyriment (OpenSesame's xpyriment backend),
+# python3-opensesame-extension-osweb, python3-opensesame-plugin-psychopy,
+# python3-expyriment (OpenSesame's xpyriment backend) and python3-pygaze,
 # installed from /tmp/debs (every deb in build/: opensesame-core's closure,
 # psychopy, these packages and the python3-esprima backport):
 #   1. mediadecoder decodes a 2 s test video made with ffmpeg (video
@@ -32,7 +32,19 @@
 #      plugin's modules import;
 #   7. opensesame-core's psycho sampler sets up PsychoPy's own sounddevice
 #      backend (psychopy-sound-backend.patch); sounddevice's output stream
-#      is replaced by a dummy, so this tests the glue, not real output.
+#      is replaced by a dummy, so this tests the glue, not real output;
+#   8. every module of pygaze and of its OpenSesame items is imported,
+#      under Xvfb (pygaze's PsychoPy modules import psychopy.visual, which
+#      needs a display); a module that fails for a known reason (a vendor
+#      library that is not in Debian, Windows-only code, an upstream bug or
+#      retired module) is marked "expected", any other failure "UNEXPECTED";
+#   8b. a headless experiment (legacy backend) runs the six PyGaze items
+#      with the "Simple dummy" tracker (pygaze's dumbdummy: every call
+#      returns at once and prints what a real tracker would have done). As
+#      in a real experiment, pygaze_init is in the main sequence and the
+#      other items in a loop: drift_correct and wait look up the tracker in
+#      their prepare phase, and a sequence prepares all its items before it
+#      runs the first one.
 set -u
 export DEBIAN_FRONTEND=noninteractive HOME=/root LANG=C.UTF-8 QT_QPA_PLATFORM=offscreen SDL_VIDEODRIVER=dummy
 if ls /tmp/debs/*.deb >/dev/null 2>&1; then
@@ -46,7 +58,7 @@ fi
 grep -E '^E:|unmet|Depends:' /tmp/apt.log | head
 apt-get install -y --no-install-recommends python3-sounddevice > /tmp/apt-sd.log 2>&1; echo "apt python3-sounddevice exit=$? (needs dev-jam, run.sh --lab)"
 echo "packages installed in total: $(dpkg-query -W | wc -l)"
-echo "versions: $(dpkg-query -W -f='${Package} ${Version}; ' python3-mediadecoder python3-opensesame-plugin-media-player-mpy python3-opensesame-extension-osweb python3-opensesame-plugin-psychopy python3-esprima python3-moviepy python3-sounddevice psychopy python3-opensesame python3-expyriment 2>/dev/null)"
+echo "versions: $(dpkg-query -W -f='${Package} ${Version}; ' python3-mediadecoder python3-opensesame-plugin-media-player-mpy python3-opensesame-extension-osweb python3-opensesame-plugin-psychopy python3-esprima python3-moviepy python3-sounddevice psychopy python3-opensesame python3-expyriment python3-pygaze 2>/dev/null)"
 
 W=/tmp/plugintest; mkdir -p $W; cd $W || exit 1
 ffmpeg -loglevel error -y -f lavfi -i testsrc=size=320x240:rate=25 -f lavfi -i sine=frequency=440:sample_rate=44100 \
@@ -352,3 +364,131 @@ s = psycho.Sound(np.zeros((4800, 2)), sampleRate=48000, blockSize=256)
 s.play(); a = s.isPlaying; s.stop()
 print(type(s).__name__, '| isPlaying after play():', a, '| after stop():', s.isPlaying)
 " 2>&1 | grep -v -E '^qt\.|pygame (2|community)|Hello from|avx2|INFO' | tail -4
+
+echo "### 8. pygaze: import every module of pygaze and of opensesame_plugins.pygaze"
+cat > /tmp/pygaze-walk.py <<'EOF'
+import importlib, pkgutil
+# (module, text in the error, why it is expected)
+KNOWN = [
+    ('pygaze._eyetracker.eyelinkgraphics', 'pylink', "SR Research's pylink, not in Debian"),
+    ('pygaze._eyetracker.libeyelink', 'pylink', "SR Research's pylink, not in Debian"),
+    ('pygaze._eyetracker.libtobii', 'tobii_research', "Tobii's tobii_research, not in Debian"),
+    ('pygaze._eyetracker.libtobiilegacy', "'tobii'", "Tobii's legacy Analytics SDK, not in Debian"),
+    ('pygaze._eyetracker.libtobiiglasses', "'tobiiglasses'", 'the external tobiiglasses package, not in Debian'),
+    ('pygaze._eyetracker.tobiiglasses.tobiiglassescontroller', 'urllib2', 'upstream bug: Python 2 only, so Tobii Pro Glasses 2 does not work on Python 3'),
+    ('pygaze._eyetracker.libtobiiglasses', 'urllib2', 'upstream bug: its bundled controller is Python 2 only'),
+    ('pygaze._eyetracker.iViewXAPI', 'windll', 'Windows only (SMI iViewX DLL)'),
+    ('pygaze._eyetracker.libsmi', 'windll', 'Windows only (SMI iViewX DLL)'),
+    ('pygaze._eyetracker.eyelogic.ELApi', 'dll', 'Windows only (EyeLogic DLLs, left out of the deb)'),
+    ('pygaze._eyetracker.libeyelogic', 'Could not import EyeLogicTracker', 'Windows only (EyeLogic DLLs, left out of the deb)'),
+    ('pygaze._eyetracker.libalea', 'ALEAANIMATEDCALIBRATION', 'Windows only (Alea DLL); standalone, the default is missing too: defaults.py misspells it ALEAALEAANIMATEDCALIBRATION, pygaze_init sets it'),
+    ('pygaze._eyetracker.opengaze', 'lxml', 'python3-lxml (a Recommends) not installed (OpenGaze only)'),
+    ('pygaze._eyetracker.libopengaze', 'lxml', 'python3-lxml (a Recommends) not installed (OpenGaze only)'),
+    ('pygaze.libgazecon', 'no longer supported', 'retired by upstream since PyGaze 0.7.0'),
+]
+ok, expected, unexpected = 0, [], []
+for top in ('pygaze', 'opensesame_plugins.pygaze'):
+    pkg = importlib.import_module(top)
+    for m in pkgutil.walk_packages(pkg.__path__, top + '.'):
+        try:
+            importlib.import_module(m.name)
+            ok += 1
+        except BaseException as e:
+            err = '%s: %s' % (type(e).__name__, e)
+            why = [w for (name, text, w) in KNOWN if name == m.name and text in err]
+            (expected if why else unexpected).append((m.name, err[:160], why[0] if why else ''))
+print('PYGAZE: modules imported: %d; expected failures: %d; UNEXPECTED: %d' % (ok, len(expected), len(unexpected)))
+for name, err, why in expected:
+    print('  expected   %s (%s)' % (name, why))
+for name, err, why in unexpected:
+    print('  UNEXPECTED %s: %s' % (name, err))
+import pygaze
+print('PYGAZE: pygaze', pygaze.__version__, 'from', pygaze.__file__)
+EOF
+cd /tmp && timeout 180 xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp' python3 -I -W ignore /tmp/pygaze-walk.py > /tmp/pygaze-walk.log 2>&1; echo "exit=$?"
+grep -E '^PYGAZE:|^  (expected|UNEXPECTED)|Traceback' /tmp/pygaze-walk.log
+
+echo "### 8b. headless experiment with the six PyGaze items, Simple dummy tracker (legacy backend)"
+cat > $W/pygaze.osexp <<'EOF'
+---
+API: 3
+OpenSesame: 4.1.24
+Platform: posix
+---
+set width 640
+set height 480
+set canvas_backend legacy
+set start experiment
+set title "PyGaze items test"
+set subject_nr 0
+set fullscreen no
+
+define sequence experiment
+	run init True
+	run trials True
+
+define loop trials
+	set source table
+	set source_file ""
+	set repeat 1
+	set order sequential
+	set cycles 1
+	set continuous no
+	set break_if_on_first yes
+	set break_if never
+	setcycle 0 empty_column ""
+	run trial
+
+define sequence trial
+	run drift True
+	run start True
+	run plog True
+	run wait True
+	run stop True
+	run log True
+
+define pygaze_init init
+	set tracker_type "Simple dummy"
+	set calibrate yes
+	set calbeep no
+	set _logfile automatic
+
+define pygaze_drift_correct drift
+	set xpos 0
+	set ypos 0
+	set fixation_triggered no
+	set draw_target yes
+
+define pygaze_start_recording start
+	set status_msg "start_trial"
+
+define pygaze_log plog
+	set msg "pygaze_test_message"
+	set auto_log no
+	set throttle 2
+
+define pygaze_wait wait
+	set event "Saccade start"
+
+define pygaze_stop_recording stop
+	set status_msg "stop_trial"
+
+define logger log
+	set auto_log yes
+EOF
+cat > /tmp/run-pygaze.py <<'EOF'
+import os, sys, time
+from libopensesame.experiment import experiment
+d = sys.argv[1]
+e = experiment(logfile=os.path.join(d, "pygaze.csv"), experiment_path=d,
+               string=open(os.path.join(d, "pygaze.osexp")).read())
+t0 = time.time()
+e.run()
+print("PYGAZE: experiment ran in %.1f s" % (time.time() - t0))
+rows = open(os.path.join(d, "pygaze.csv")).read().splitlines()
+print("PYGAZE: log file: %d lines, count_stop in the header: %s" % (len(rows), '"count_stop"' in rows[0]))
+EOF
+cd $W && timeout 120 python3 -I /tmp/run-pygaze.py $W > run-pygaze.log 2>&1; rc=$?; echo "exit=$rc"
+# dumbdummy prints "<time>\t<what a real tracker would have done>".
+grep -E 'PYGAZE:|would|pygaze_test_message|Traceback|Error|Exception' run-pygaze.log | grep -v 'failed to initialize mixer' | sed 's/^\[[^]]*\]//' | head -16
+[ "$rc" = 0 ] || { echo "--- last lines of run-pygaze.log:"; tail -n 15 run-pygaze.log; }

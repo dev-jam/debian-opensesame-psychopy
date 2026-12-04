@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME = pygaze
+# Upstream has no tests.
+export PYBUILD_DISABLE = test
+
+%:
+	dh $@ --buildsystem=pybuild
+
+execute_after_dh_auto_install:
+	# Windows-only vendor DLLs for EyeLogic and Alea (and the MSVC runtime
+	# they need) are useless on Linux, and the Apache-2.0 text of the
+	# bundled PyAlea wrapper is in debian/copyright.
+	find debian/python3-pygaze -path '*/pygaze/_eyetracker/*' \
+		\( -name '*.dll' -o -path '*/alea/LICENSE' \) -print -delete

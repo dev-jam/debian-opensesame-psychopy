@@ -1,0 +1,5 @@
+# Upstream bundles Windows DLLs for the EyeLogic and Alea trackers (with the
+# MSVC runtime); they are loaded with ctypes on Windows only, are kept out of
+# the binary package by debian/rules, and are listed in debian/copyright.
+# The orig tarball is upstream's tag tarball, unchanged.
+python-pygaze source: source-contains-prebuilt-windows-binary [pygaze/_eyetracker/*.dll]

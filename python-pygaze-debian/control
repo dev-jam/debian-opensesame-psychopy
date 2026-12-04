@@ -1,0 +1,41 @@
+Source: python-pygaze
+Section: python
+Priority: optional
+Maintainer: Bob Rosbag <debian@bobrosbag.nl>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-poetry-core,
+Standards-Version: 4.7.2
+Homepage: https://pygaze.org
+Vcs-Browser: https://github.com/smathot/PyGaze
+Rules-Requires-Root: no
+
+Package: python3-pygaze
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Recommends:
+ python3-lxml,
+ python3-numpy,
+ python3-pygame,
+Suggests:
+ psychopy,
+ python3-opensesame,
+ python3-pil,
+Description: Python toolbox for eye tracking experiments
+ PyGaze is a Python library for gaze-contingent and other eye tracking
+ experiments. It offers one interface to several eye trackers (EyeLink,
+ EyeLogic, SMI, EyeTribe, OpenGaze, Alea, Tobii, Tobii Pro Glasses 2) and
+ to two dummy trackers (one simulates gaze with the mouse), with display,
+ keyboard, mouse and sound through pygame, PsychoPy or OpenSesame.
+ .
+ This package also contains the PyGaze items for OpenSesame (pygaze_init,
+ pygaze_drift_correct, pygaze_start_recording, pygaze_stop_recording,
+ pygaze_wait, pygaze_log). The vendor libraries of the trackers (such as
+ SR Research's pylink or tobii_research) are not part of Debian and must
+ be installed separately; the Windows DLLs that upstream bundles for
+ EyeLogic and Alea are left out.

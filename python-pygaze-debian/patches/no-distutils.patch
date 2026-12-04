@@ -1,0 +1,41 @@
+Description: Do not use distutils
+ pygaze/__init__.py imports distutils.version.StrictVersion, which is gone
+ from the standard library since Python 3.12 (trixie has 3.13); importing
+ pygaze then fails with "No module named 'distutils'" unless setuptools'
+ distutils shim happens to be active. The version is parsed with a
+ regular expression instead; main_version and deb_version stay the same
+ (0.8.0 and 0.8.0~a6 for "0.8.0a6"). The StrictVersion object
+ strict_version is dropped; nothing in PyGaze uses it.
+Author: Bob Rosbag <debian@bobrosbag.nl>
+Forwarded: no
+Last-Update: 2026-12-04
+---
+--- a/pygaze/__init__.py
++++ b/pygaze/__init__.py
+@@ -21,19 +21,21 @@
+ 
+ from pygaze.py3compat import *
+ from pygaze.settings import settings
+-from distutils.version import StrictVersion
++import re
+ import sys
+ import os
+ 
+ __version__ = version = "0.8.0a6"
+-strict_version = StrictVersion(__version__)
++# distutils.version.StrictVersion is gone in Python 3.12; parse the same
++# major.minor[.patch][{a|b}N] form by hand.
++_m = re.match(r"^(\d+)\.(\d+)(?:\.(\d+))?(?:([ab])(\d+))?$", __version__)
+ # The version without the prerelease (if any): e.g. 3.0.0
+-main_version = ".".join([str(i) for i in strict_version.version])
++main_version = "%s.%s.%s" % (_m.group(1), _m.group(2), _m.group(3) or "0")
+ # The version following the debian convention: e.g. 3.0.0~a1
+-if strict_version.prerelease is None:
++if _m.group(4) is None:
+     deb_version = main_version
+ else:
+-    deb_version = main_version + "~%s%d" % strict_version.prerelease
++    deb_version = main_version + "~%s%s" % (_m.group(4), _m.group(5))
+ 
+ # directory stuff
+ DIR = safe_decode(os.path.dirname(__file__), enc=sys.getfilesystemencoding())

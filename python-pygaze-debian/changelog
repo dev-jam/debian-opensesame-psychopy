@@ -1,0 +1,18 @@
+python-pygaze (0.8.8-0+devjam2) trixie; urgency=medium
+
+  * Recommend python3-lxml: pygaze/_eyetracker/opengaze.py imports
+    lxml.etree at module level, so the OpenGaze tracker fails without it.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 04 Dec 2026 14:06:00 +0100
+
+python-pygaze (0.8.8-0+devjam1) trixie; urgency=medium
+
+  * Local build for Debian trixie of PyGaze 0.8.8 (tag release/0.8.8 of
+    smathot/PyGaze), the version that OpenSesame 4.1's own installers
+    use, for the PyGaze items of opensesame-core.
+  * no-distutils.patch: parse the version without
+    distutils.version.StrictVersion, which Python 3.13 no longer has.
+  * Leave the bundled Windows DLLs (EyeLogic, Alea, MSVC runtime) out of
+    the binary package.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 04 Dec 2026 11:47:00 +0100

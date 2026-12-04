@@ -1,0 +1,127 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: PyGaze
+Upstream-Contact: Sebastiaan Mathôt <s.mathot@cogsci.nl>
+Source: https://github.com/smathot/PyGaze
+Comment: The GitHub tarball of tag release/0.8.8 of smathot/PyGaze
+ (https://github.com/smathot/PyGaze/archive/refs/tags/release/0.8.8.tar.gz,
+ the URL in open-cogsci/opensesame-windows-build-scripts,
+ pip_reqs/py313.txt), used unchanged as the orig tarball. PyPI's
+ python-pygaze ends at 0.7.6. readme.md gives "Copyright 2013 - 2023,
+ Edwin Dalmaijer, Sebastiaan Mathôt, and contributors" and the GNU GPL
+ version 3 or later; COPYING is the GPL-3 text.
+ .
+ The source contains Windows DLLs: the EyeLogic API v1.1.2 (ELApi*.dll,
+ ELCApi*.dll) with the Microsoft Visual C++ runtime (msvcp140*.dll,
+ vcruntime140.dll, concrt140.dll, vccorlib140.dll), and the Alea
+ IntelliGaze C wrapper (CEtAPI*.dll, EtApi.dll). They are loaded with
+ ctypes on Windows only and are not installed by this package. No
+ licence for the DLLs themselves is included upstream; they are listed
+ below for completeness.
+
+Files: *
+Copyright: 2012-2023 Edwin S. Dalmaijer <edwin.dalmaijer@gmail.com>
+           2013-2023 Sebastiaan Mathôt <s.mathot@cogsci.nl>
+           PyGaze contributors
+License: GPL-3+
+
+Files: pygaze/_eyetracker/tobiiglasses/*
+Copyright: 2017 Davide De Tommaso
+License: GPL-2+
+
+Files: pygaze/_eyetracker/eyelogic/*.py
+Copyright: 2019-2020 EyeLogic GmbH
+License: EyeLogic-permissive
+
+Files: pygaze/_eyetracker/alea/*
+Copyright: 2018 Edwin S. Dalmaijer <edwin.dalmaijer@gmail.com>
+License: Apache-2.0
+Comment: PyAlea (https://github.com/esdalmaijer/PyAlea), copied into
+ PyGaze unmodified on 2018-08-11 according to alea/README.md; the year is
+ that date. The Apache-2.0 text is alea/LICENSE.
+
+Files: pygaze/_eyetracker/eyelogic/*.dll
+       pygaze/_eyetracker/eyelogic/version.txt
+Copyright: 2019-2020 EyeLogic GmbH
+           Microsoft Corporation (Visual C++ runtime DLLs)
+License: other
+ Prebuilt Windows libraries without a licence statement of their own in
+ the upstream source. Not installed by this package.
+
+Files: pygaze/_eyetracker/alea/*.dll
+Copyright: Alea Technologies GmbH
+           2018 Edwin S. Dalmaijer <edwin.dalmaijer@gmail.com>
+License: other
+ Prebuilt Windows libraries (the IntelliGaze API and PyAlea's C wrapper
+ for it); alea/README.md puts PyAlea under the Apache License 2.0, but
+ says nothing about Alea's own API. Not installed by this package.
+
+Files: resources/fonts/mono.ttf
+Copyright: 2007 Google Corporation
+License: Apache-2.0
+Comment: Droid Sans Mono (name table: "Licensed under the Apache License,
+ Version 2.0"). Not installed: the wheel does not contain resources/.
+
+Files: debian/*
+Copyright: 2026 Bob Rosbag <debian@bobrosbag.nl>
+License: GPL-3+
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ .
+ http://www.apache.org/licenses/LICENSE-2.0
+ .
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+ .
+ On Debian systems, the complete text of the Apache License, Version 2.0
+ can be found in "/usr/share/common-licenses/Apache-2.0".
+
+License: EyeLogic-permissive
+ Permission is hereby granted, free of charge, to any person or
+ organization obtaining a copy of the software and accompanying
+ documentation covered by this license (the "Software") to use,
+ reproduce, display, distribute, execute, and transmit the Software,
+ and to prepare derivative works of the Software, and to permit
+ third-parties to whom the Software is furnished to do so.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
+ NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR ANYONE
+ DISTRIBUTING THE SOFTWARE BE LIABLE FOR ANY DAMAGES OR OTHER
+ LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ THE SOFTWARE.

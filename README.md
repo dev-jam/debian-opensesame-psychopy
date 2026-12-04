@@ -26,7 +26,7 @@ Source packages and their versions:
 | --- | --- |
 | `datamatrix` | 1.0.20-0+devjam1 |
 | `detect-indent` | 1.0.0-0+devjam1 |
-| `opensesame-core` | 4.1.25-0+devjam2 |
+| `opensesame-core` | 4.1.25-0+devjam3 |
 | `opensesame-extension-osweb` | 2.2.9.4-0+devjam1 |
 | `opensesame-extension-sigmund` | 1.4.2-0+devjam1 |
 | `opensesame-plugin-media-player-mpy` | 0.2.3-0+devjam3 |
@@ -37,6 +37,7 @@ Source packages and their versions:
 | `python-fileinspector` | 1.0.2-0+devjam1 |
 | `python-mediadecoder` | 0.2.3-0+devjam1 |
 | `python-pseudorandom` | 0.3.2-0+devjam1 |
+| `python-pygaze` | 0.8.8-0+devjam2 |
 | `python-qnotifications` | 2.0.6-0+devjam1 |
 | `qdatamatrix` | 0.1.35-0+devjam1 |
 
