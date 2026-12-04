@@ -1,3 +1,11 @@
+opensesame-core (4.1.25-0+devjam3) trixie; urgency=medium
+
+  * Recommend python3-pygaze for the PyGaze eye tracking items. It is
+    PyGaze 0.8.8 (tag release/0.8.8 of smathot/PyGaze), the version that
+    OpenSesame's own installers use.
+
+ -- Bob Rosbag <debian@bobrosbag.nl>  Fri, 04 Dec 2026 11:47:00 +0100
+
 opensesame-core (4.1.25-0+devjam2) trixie; urgency=medium
 
   * debian/get-orig-source: default UPSTREAM_REF release/4.1.25 (devjam1
